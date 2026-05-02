@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Puspita Jana | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131e;
+      --card: #1a1a2e;
+      --pink: #ff6eb4;
+      --cyan: #00e5ff;
+      --yellow: #ffe066;
+      --purple: #b57bee;
+      --green: #4dffa0;
+      --text: #f0eeff;
+      --muted: #8b87a8;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* GLOW ORBS */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .orb1 { width: 500px; height: 500px; background: var(--pink); top: -100px; left: -100px; }
+    .orb2 { width: 400px; height: 400px; background: var(--cyan); bottom: 100px; right: -80px; }
+    .orb3 { width: 300px; height: 300px; background: var(--purple); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* SECTIONS */
+    section { position: relative; z-index: 1; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+    }
+    .hero-inner { max-width: 800px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 40%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--yellow); font-weight: 500; }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 24px rgba(255,110,180,0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 32px rgba(255,110,180,0.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 1.5px solid rgba(0,229,255,0.4);
+    }
+    .btn-outline:hover { background: rgba(0,229,255,0.08); border-color: var(--cyan); }
+
+    .hero-links {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .hero-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .hero-links a:hover { color: var(--cyan); }
+
+    /* SECTION HEADER */
+    .sec-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    /* CONTAINER */
+    .container { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+
+    /* ABOUT */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+    }
+    .about-avatar {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center center;
+      margin-bottom: 1.5rem;
+      border: 3px solid transparent;
+      background: linear-gradient(var(--card), var(--card)) padding-box,
+                  linear-gradient(135deg, var(--pink), var(--purple), var(--cyan)) border-box;
+      box-shadow: 0 0 24px rgba(255,110,180,0.3);
+    }
+    .about-card h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .about-card .role { color: var(--cyan); font-size: 0.9rem; font-weight: 500; margin-bottom: 1.5rem; }
+    .stat-row { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--yellow); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+    .about-text p { color: var(--muted); margin-bottom: 1.5rem; line-height: 1.8; }
+    .about-text p strong { color: var(--text); }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+    .contact-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+    .contact-list a { color: var(--cyan); text-decoration: none; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+    .skill-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .skill-chip:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .skill-chip .skill-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .skill-chip.c1 { border-color: rgba(255,110,180,0.3); }
+    .skill-chip.c1:hover { border-color: var(--pink); box-shadow: 0 8px 24px rgba(255,110,180,0.2); }
+    .skill-chip.c2 { border-color: rgba(0,229,255,0.3); }
+    .skill-chip.c2:hover { border-color: var(--cyan); box-shadow: 0 8px 24px rgba(0,229,255,0.2); }
+    .skill-chip.c3 { border-color: rgba(181,123,238,0.3); }
+    .skill-chip.c3:hover { border-color: var(--purple); box-shadow: 0 8px 24px rgba(181,123,238,0.2); }
+    .skill-chip.c4 { border-color: rgba(255,224,102,0.3); }
+    .skill-chip.c4:hover { border-color: var(--yellow); box-shadow: 0 8px 24px rgba(255,224,102,0.2); }
+    .skill-chip.c5 { border-color: rgba(77,255,160,0.3); }
+    .skill-chip.c5:hover { border-color: var(--green); box-shadow: 0 8px 24px rgba(77,255,160,0.2); }
+
+    /* EXPERIENCE */
+    #experience { background: var(--surface); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--pink), var(--purple), var(--cyan));
+      border-radius: 2px;
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-dot {
+      position: absolute;
+      left: -2.4rem; top: 0.3rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid;
+    }
+    .timeline-dot.pink { background: var(--pink); border-color: var(--pink); box-shadow: 0 0 12px var(--pink); }
+    .timeline-dot.cyan { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-color: rgba(255,255,255,0.15); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .exp-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .exp-company { color: var(--pink); font-weight: 600; font-size: 0.95rem; }
+    .exp-date { font-size: 0.8rem; color: var(--muted); background: rgba(255,255,255,0.05); padding: 0.3rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+    .exp-role { font-size: 0.85rem; color: var(--cyan); margin-bottom: 0.75rem; }
+    .exp-desc { color: var(--muted); font-size: 0.9rem; }
+
+    /* PROJECTS */
+    #projects { background: var(--bg); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .project-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.02));
+      pointer-events: none;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+    .project-accent {
+      width: 36px; height: 4px;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+    .project-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .project-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.2rem; }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .tag-pink { background: rgba(255,110,180,0.12); color: var(--pink); }
+    .tag-cyan { background: rgba(0,229,255,0.12); color: var(--cyan); }
+    .tag-purple { background: rgba(181,123,238,0.12); color: var(--purple); }
+    .tag-yellow { background: rgba(255,224,102,0.12); color: var(--yellow); }
+    .tag-green { background: rgba(77,255,160,0.12); color: var(--green); }
+    .project-date { font-size: 0.75rem; color: var(--muted); margin-top: 1rem; }
+
+    /* CERTIFICATES */
+    #certificates { background: var(--surface); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .cert-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
+    .cert-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .cert-name { font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
+    .cert-org { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    .footer-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.2rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .exp-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">PJ</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">✦ Open to Opportunities</div>
+      <h1 class="hero-name"><span>Puspita Jana</span></h1>
+      <p class="hero-sub">
+        Associate – Cloud &amp; Digital at <strong>PwC AC</strong> · CSE Graduate · Builder of things
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="mailto:puspitajana2001@gmail.com" class="btn btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://github.com/githubpusp" target="_blank">⌥ GitHub</a>
+        <a href="https://www.linkedin.com/in/puspita-jana-b23bb6215/" target="_blank">in LinkedIn</a>
+        <a href="https://leetcode.com/Puspita_123/" target="_blank">⚡ LeetCode</a>
+        <a href="mailto:puspitajana2001@gmail.com">✉ Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div class="sec-tag" style="color:var(--pink)">01 — About Me</div>
+        <h2 class="sec-title">Who I Am</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <img src="photo.jpg" alt="Puspita Jana" class="about-avatar" style="object-fit:cover;object-position:center 20%;">
+          <h3>Puspita Jana</h3>
+          <div class="role">Associate – Cloud & Digital · PwC AC</div>
+          <p style="color:var(--muted);font-size:0.9rem">📍 Bangalore, India (from Tamluk)</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-num">8.75</div><div class="stat-label">CGPA</div></div>
+            <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Projects</div></div>
+            <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Certs</div></div>
+          </div>
+          <ul class="contact-list" style="margin-top:1.5rem">
+            <li>✉ <a href="mailto:puspitajana2001@gmail.com">puspitajana2001@gmail.com</a></li>
+            <li>🐙 <a href="https://github.com/githubpusp" target="_blank">github.com/githubpusp</a></li>
+          </ul>
+        </div>
+        <div class="about-text reveal">
+          <p>
+            I'm a <strong>Computer Science & Engineering graduate</strong> from KIIT University (CGPA 8.75),
+            currently working as a <strong>Trainee Associate — Cloud & Digital</strong> at PwC AC in Bangalore.
+          </p>
+          <p>
+            I'm a detail-oriented team player with a passion for building scalable cloud solutions, ML-driven
+            applications, and intelligent automation. My toolkit spans <strong>AWS, Azure, Python, Java, .NET</strong>
+            and modern web technologies.
+          </p>
+          <p>
+            I love solving real-world problems — from predicting air quality with ML models to building
+            AWS-powered student management systems. I hold certifications from both <strong>AWS and Microsoft Azure</strong>,
+            and I'm always exploring new tech.
+          </p>
+          <a href="mailto:puspitajana2001@gmail.com" class="btn btn-primary" style="margin-top:0.5rem">Let's Connect →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div class="sec-tag" style="color:var(--cyan)">02 — Skills</div>
+        <h2 class="sec-title">What I Work With</h2>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-chip c1"><div class="skill-icon">☁</div>AWS</div>
+        <div class="skill-chip c2"><div class="skill-icon">🔷</div>Azure</div>
+        <div class="skill-chip c3"><div class="skill-icon">🐍</div>Python</div>
+        <div class="skill-chip c4"><div class="skill-icon">☕</div>Java</div>
+        <div class="skill-chip c5"><div class="skill-icon">⚡</div>C / C++</div>
+        <div class="skill-chip c1"><div class="skill-icon">🗄</div>SQL</div>
+        <div class="skill-chip c2"><div class="skill-icon">🌐</div>HTML</div>
+        <div class="skill-chip c3"><div class="skill-icon">🎨</div>CSS</div>
+        <div class="skill-chip c4"><div class="skill-icon">🔷</div>.NET / C#</div>
+        <div class="skill-chip c5"><div class="skill-icon">🤖</div>ML</div>
+        <div class="skill-chip c1"><div class="skill-icon">🌿</div>Git</div>
+        <div class="skill-chip c2"><div class="skill-icon">🤖</div>Power Platform</div>
+        <div class="skill-chip c3"><div class="skill-icon">🧠</div>Copilot Studio</div>
+        <div class="skill-chip c4"><div class="skill-icon">🌲</div>Data Structures</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div class="sec-tag" style="color:var(--purple)">03 — Experience</div>
+        <h2 class="sec-title">Where I've Worked</h2>
+      </div>
+      <div class="timeline reveal">
+
+        <div class="timeline-item">
+          <div class="timeline-dot pink"></div>
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-title">Associate</div>
+                <div class="exp-company">PwC AC</div>
+              </div>
+              <div class="exp-date">Sept 2024 – Present</div>
+            </div>
+            <div class="exp-role">Cloud & Digital · Bangalore, India</div>
+            <div class="exp-desc">
+              Contributing to cloud architecture, automation, and digital transformation solutions for clients.
+              Leveraging AWS, Azure, and Power Platform to deliver enterprise-grade solutions.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot pink"></div>
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-title">Trainee</div>
+                <div class="exp-company">PwC AC</div>
+              </div>
+              <div class="exp-date">Feb 2024 – Aug 2024</div>
+            </div>
+            <div class="exp-role">Cloud & Digital · Bangalore, India</div>
+            <div class="exp-desc">
+              Joined PwC AC as a Trainee in the Cloud & Digital practice. Gained hands-on experience
+              with cloud platforms, digital tools, and enterprise client workflows across AWS and Azure environments.
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot cyan"></div>
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-title">Data Science Intern</div>
+                <div class="exp-company">CELEBAL Technologies</div>
+              </div>
+              <div class="exp-date">May 2023 – Jul 2023</div>
+            </div>
+            <div class="exp-role">Remote, India</div>
+            <div class="exp-desc">
+              Worked as a Data Science intern, applying machine learning techniques and data analysis
+              to real-world datasets. Gained hands-on experience with Python-based ML pipelines
+              and model evaluation.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div class="sec-tag" style="color:var(--yellow)">04 — Projects</div>
+        <h2 class="sec-title">Things I've Built</h2>
+      </div>
+      <div class="projects-grid reveal">
+
+        <div class="project-card">
+          <div class="project-accent" style="background:linear-gradient(90deg,var(--pink),var(--purple))"></div>
+          <div class="project-title">Human Activity Recognition</div>
+          <div class="project-desc">A system that uses sensor data to reliably recognize and categorize human activities using multiple ML algorithms including Random Forest, Reinforcement Learning, and KNN.</div>
+          <div class="project-tags">
+            <span class="tag tag-pink">Python</span>
+            <span class="tag tag-purple">ML</span>
+            <span class="tag tag-cyan">Random Forest</span>
+            <span class="tag tag-yellow">KNN</span>
+          </div>
+          <div class="project-date">May 2023</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-accent" style="background:linear-gradient(90deg,var(--cyan),var(--green))"></div>
+          <div class="project-title">Air Quality Prediction</div>
+          <div class="project-desc">An ML-powered system that analyzes air components and predicts the quality of air in real time, helping users understand environmental conditions.</div>
+          <div class="project-tags">
+            <span class="tag tag-cyan">Python</span>
+            <span class="tag tag-green">ML</span>
+            <span class="tag tag-purple">Data Science</span>
+          </div>
+          <div class="project-date">Jun 2023</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-accent" style="background:linear-gradient(90deg,var(--yellow),var(--pink))"></div>
+          <div class="project-title">Student Learning Management System</div>
+          <div class="project-desc">A full AWS-powered LMS where students can login and choose courses by branch. Admin can manage student records. Built with Cognito, S3, Lambda, DynamoDB, API Gateway, and SNS.</div>
+          <div class="project-tags">
+            <span class="tag tag-yellow">AWS</span>
+            <span class="tag tag-pink">Lambda</span>
+            <span class="tag tag-cyan">DynamoDB</span>
+            <span class="tag tag-purple">Cognito</span>
+          </div>
+          <div class="project-date">Mar – Apr 2024</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-accent" style="background:linear-gradient(90deg,var(--purple),var(--cyan))"></div>
+          <div class="project-title">Personal Portfolio Website</div>
+          <div class="project-desc">Designed and built a personal online resume to showcase accomplishments, experience, and skills. Created using HTML and CSS with a clean, modern layout.</div>
+          <div class="project-tags">
+            <span class="tag tag-purple">HTML</span>
+            <span class="tag tag-cyan">CSS</span>
+            <span class="tag tag-green">Web</span>
+          </div>
+          <div class="project-date">Jun 2023</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div class="sec-tag" style="color:var(--green)">05 — Certificates</div>
+        <h2 class="sec-title">Credentials & Learning</h2>
+      </div>
+      <div class="certs-grid reveal">
+
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(255,153,0,0.15)">🟠</div>
+          <div><div class="cert-name">AWS Certified Developer – Associate</div><div class="cert-org">Amazon Web Services</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(255,153,0,0.15)">☁️</div>
+          <div><div class="cert-name">AWS Cloud Practitioner</div><div class="cert-org">Amazon Web Services</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(255,153,0,0.15)">📊</div>
+          <div><div class="cert-name">AWS Academy Graduate – Data Engineering</div><div class="cert-org">Amazon Web Services</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(0,120,212,0.15)">🔷</div>
+          <div><div class="cert-name">Microsoft Certified: Azure Developer Associate</div><div class="cert-org">Microsoft</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(0,120,212,0.15)">🌐</div>
+          <div><div class="cert-name">Microsoft Certified: Azure Fundamentals</div><div class="cert-org">Microsoft</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(0,200,100,0.15)">⚡</div>
+          <div><div class="cert-name">Problem Solving – Basic & Intermediate</div><div class="cert-org">HackerRank</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(0,200,100,0.15)">🗄</div>
+          <div><div class="cert-name">SQL – Basic & Intermediate</div><div class="cert-org">HackerRank</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon" style="background:rgba(0,200,100,0.15)">⚛️</div>
+          <div><div class="cert-name">React Basic Certificate</div><div class="cert-org">HackerRank</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Puspita Jana</div>
+    <p>Cloud & Digital Engineer · CSE Graduate · Problem Solver</p>
+    <div class="footer-links">
+      <a href="https://github.com/githubpusp" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/puspita-jana-b23bb6215/" target="_blank">LinkedIn</a>
+      <a href="https://leetcode.com/Puspita_123/" target="_blank">LeetCode</a>
+      <a href="mailto:puspitajana2001@gmail.com">Email</a>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.8rem">Made with 💜 · 2026</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
